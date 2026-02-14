@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Dear ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    background:#fff0f3;
+    font-family: Arial, sans-serif;
+    margin:0;
+    overflow:hidden;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:#fff0f3;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.chat-bubble{
+    display:none;
+    max-width:80%;
+    padding:10px 16px;
+    border-radius:20px;
+    margin:8px;
+    background:white;
+}
+
+.container{
+    display:none;
+    text-align:center;
+    padding:30px;
+}
+
+#noBtn{
+    position:relative;
+}
+
+#banner{
+    position:fixed;
+    top:45%;
+    left:100%;
+    font-size:24px;
+    font-weight:bold;
+    color:#d63384;
+    display:none;
+}
+
+@keyframes slide {
+    0%{left:100%;}
+    100%{left:-120%;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- CHAT OVERLAY -->
+<div id="chatOverlay" class="overlay">
+
+    <h1 class="text-2xl font-bold text-pink-600 mb-4">Personal Chat 💌</h1>
+
+    <div class="chat-bubble self-start" id="chat1"></div>
+    <div class="chat-bubble self-end bg-blue-100" id="chat2"></div>
+    <div class="chat-bubble self-start" id="chat3"></div>
+    <div class="chat-bubble self-end bg-blue-100" id="chat4"></div>
+
+    <button id="openBtn" class="hidden mt-6 bg-pink-500 text-white px-6 py-2 rounded-full font-bold">
+        Open My Surprise 🎁
+    </button>
+
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelope" class="overlay" style="display:none;">
+    <div style="font-size:100px;cursor:pointer;">💌</div>
+    <p class="font-bold text-pink-600">Click the letter ❤️</p>
+</div>
+
+<!-- MAIN BOX -->
+<div id="box" class="container bg-white rounded-3xl shadow-xl">
+    <img id="gif" class="w-48 mx-auto mb-4 hidden" src="bubu1.gif">
+
+    <div id="messageArea">
+        <h1 id="mainText" class="text-2xl font-bold text-pink-600">
+            Will you be my Valentine? ❤️
+        </h1>
+    </div>
+
+    <div class="mt-6 flex justify-center gap-6" id="btnGroup">
+        <button id="yesBtn" class="bg-green-500 text-white px-8 py-3 rounded-full font-bold">
+            Yes
+        </button>
+        <button id="noBtn" class="bg-red-500 text-white px-6 py-2 rounded-full font-bold">
+            No
+        </button>
+    </div>
+</div>
+
+<div id="banner">💖 Happy Valentine's Day 💖</div>
+
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* ---------------- CHAT SYSTEM ---------------- */
+
+const messages = [
+    {id:"chat1", text:"Hey thangameyy 😘"},
+    {id:"chat2", text:"Heyy... enna da surprise? 😍"},
+    {id:"chat3", text:"Unaku oru special surprise 🎊"},
+    {id:"chat4", text:"Seekiram sollu daaa! 😘"}
+];
+
+let index = 0;
+
+function typeMessage(){
+    if(index < messages.length){
+        let bubble = document.getElementById(messages[index].id);
+        bubble.style.display = "block";
+
+        let text = messages[index].text;
+        let i = 0;
+
+        let typing = setInterval(()=>{
+            bubble.innerHTML += text[i];
+            i++;
+            if(i >= text.length){
+                clearInterval(typing);
+                index++;
+                setTimeout(typeMessage,700);
+            }
+        },50);
+    }
+    else{
+        document.getElementById("openBtn").classList.remove("hidden");
+    }
+}
+
+window.onload = typeMessage;
+
+/* ---------------- OPEN ENVELOPE ---------------- */
+
+document.getElementById("openBtn").onclick = function(){
+    document.getElementById("chatOverlay").style.display="none";
+    document.getElementById("envelope").style.display="flex";
+};
+
+document.getElementById("envelope").onclick = function(){
+    document.getElementById("envelope").style.display="none";
+    document.getElementById("box").style.display="block";
+};
+
+/* ---------------- PROPOSAL SYSTEM ---------------- */
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const gif = document.getElementById("gif");
+const mainText = document.getElementById("mainText");
+const banner = document.getElementById("banner");
+const bgMusic = document.getElementById("bgMusic");
+
+let noCount = 0;
+
+function moveButton(){
+    noCount++;
+    gif.classList.remove("hidden");
+
+    noBtn.style.position="fixed";
+    noBtn.style.left=Math.random()*window.innerWidth+"px";
+    noBtn.style.top=Math.random()*window.innerHeight+"px";
+
+    if(noCount==1){
+        gif.src="bubu1.gif";
+        mainText.innerHTML="Enna di No-va?? 😲";
+    }
+    else if(noCount==2){
+        gif.src="bubu2.gif";
+        mainText.innerHTML="Yosi di... Please Yes sollu 😭";
+    }
+    else{
+        gif.src="slap.gif";
+        mainText.innerHTML="No button remove panniten 😜";
+        noBtn.style.display="none";
+    }
+}
+
+noBtn.onclick=moveButton;
+noBtn.onmouseover=moveButton;
+
+yesBtn.onclick=function(){
+
+    document.getElementById("messageArea").innerHTML = `
+        <h1 class="text-4xl font-bold text-pink-600">
+            I knew it! ❤️
+        </h1>
+        <p class="text-xl mt-3">Forever Together 💞</p>
+    `;
+
+    gif.src="happy.gif";
+    gif.classList.remove("hidden");
+    document.getElementById("btnGroup").style.display="none";
+
+    bgMusic.play().catch(()=>{});
+
+    confetti({
+        particleCount:200,
+        spread:80,
+        origin:{y:0.6}
+    });
+
+    setTimeout(()=>{
+        banner.style.display="block";
+        banner.style.animation="slide 8s linear forwards";
+    },1000);
+};
+
+</script>
+
+</body>
+</html>
